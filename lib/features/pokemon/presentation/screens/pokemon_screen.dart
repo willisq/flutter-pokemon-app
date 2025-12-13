@@ -1,65 +1,47 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:pokemon_app/features/pokemon/presentation/bloc/search_pokemon_bloc.dart';
-import 'package:pokemon_app/features/pokemon/presentation/widgets/search_pokemon_initial_view.dart';
-import 'package:pokemon_app/features/pokemon/presentation/widgets/search_pokemon_success_view.dart';
-import 'package:pokemon_app/features/pokemon/presentation/widgets/pokemon_list_view.dart';
-import 'package:pokemon_app/features/pokemon/presentation/widgets/search_pokemon_failure_view.dart';
-import 'package:pokemon_app/features/pokemon/presentation/widgets/searching_pokemon_view.dart';
+import 'package:pokemon_app/features/pokemon/presentation/screens/captured_pokemon_screen.dart';
+import 'package:pokemon_app/features/pokemon/presentation/screens/search_screen.dart';
 
-class PokemonsScreen extends StatelessWidget {
+class PokemonsScreen extends StatefulWidget {
   const PokemonsScreen({super.key});
 
-  void _getCapturedPokemon(BuildContext context) {
-    BlocProvider.of<SearchPokemonBloc>(context).add(OnGetCapturedPokemon());
-  }
+  @override
+  State<PokemonsScreen> createState() => _PokemonsScreenState();
+}
 
-  void _searchPokemon(BuildContext context) {
-    BlocProvider.of<SearchPokemonBloc>(context).add(OnSearchPokemon());
-  }
+class _PokemonsScreenState extends State<PokemonsScreen> {
+  int _selectedIndex = 0;
 
-  void _capturePokemon(BuildContext context, SearchPokemonSuccess state) {
-    BlocProvider.of<SearchPokemonBloc>(
-      context,
-    ).add(OnCapturePokemon(pokemon: state.pokemon));
-  }
+  final List<Widget> _pages = <Widget>[
+    const SearchScreen(),
+    const CapturedPokemonScreen(),
+  ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Pokemon App')),
-      body: BlocBuilder<SearchPokemonBloc, SearchPokemonState>(
-        builder: (context, state) {
-          switch (state) {
-            case SearchPokemonLoading():
-              return const SearchingPokemonView();
-            case SearchPokemonInitial():
-              return SearchPokemonInitialView(
-                onSearchPokemonButtonPressed: () =>
-                    _getCapturedPokemon(context),
-                onGeneratePokemonButtonPressed: () => _searchPokemon(context),
-              );
-
-            case SearchPokemonSuccess():
-              return SearchPokemonSuccessView(
-                pokemon: state.pokemon,
-                onSearchPokemonButtonPressed: () => _searchPokemon(context),
-                onGetCapturedPokemonButtonPressed: () =>
-                    _getCapturedPokemon(context),
-                onCapturePokemonButtonPressed: () =>
-                    _capturePokemon(context, state),
-              );
-            case SearchPokemonList():
-              return PokemonListView(
-                pokemonToShow: state.pokemon,
-                onButtonPreseed: () => _searchPokemon(context),
-              );
-            case SearchPokemonFailure():
-              return SearchPokemonFailureView(
-                onButtonPressed: () => _searchPokemon(context),
-              );
-          }
+      body: _pages[_selectedIndex],
+      bottomNavigationBar: NavigationBar(
+        onDestinationSelected: (int index) {
+          setState(() {
+            _selectedIndex = index;
+          });
         },
+        indicatorColor: Colors.indigoAccent,
+        selectedIndex: _selectedIndex,
+        destinations: const <Widget>[
+          NavigationDestination(
+            selectedIcon: Icon(Icons.search),
+            icon: Icon(Icons.search_outlined),
+            label: "Buscar Pokemon",
+          ),
+          NavigationDestination(
+            selectedIcon: Icon(Icons.catching_pokemon,),
+            icon: Icon(Icons.catching_pokemon_outlined),
+            label: "Capturados",
+          ),
+        ],
       ),
     );
   }

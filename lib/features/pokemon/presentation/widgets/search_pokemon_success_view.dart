@@ -5,14 +5,12 @@ import 'package:pokemon_app/features/pokemon/presentation/widgets/pokemon_card.d
 class SearchPokemonSuccessView extends StatelessWidget {
   final Pokemon pokemon;
   final VoidCallback onSearchPokemonButtonPressed;
-  final VoidCallback onGetCapturedPokemonButtonPressed;
   final VoidCallback onCapturePokemonButtonPressed;
 
   const SearchPokemonSuccessView({
     super.key,
     required this.pokemon,
     required this.onSearchPokemonButtonPressed,
-    required this.onGetCapturedPokemonButtonPressed,
     required this.onCapturePokemonButtonPressed,
   });
 
@@ -27,10 +25,6 @@ class SearchPokemonSuccessView extends StatelessWidget {
           TextButton(
             onPressed: onSearchPokemonButtonPressed,
             child: const Text('Generar otro pokemon aleatorio'),
-          ),
-          TextButton(
-            onPressed: onGetCapturedPokemonButtonPressed,
-            child: const Text('Ver mis pokemones capturados'),
           ),
           TextButton(
             onPressed: onCapturePokemonButtonPressed,

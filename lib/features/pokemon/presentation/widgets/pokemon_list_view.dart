@@ -4,12 +4,10 @@ import 'package:pokemon_app/features/pokemon/presentation/widgets/pokemon_card.d
 
 class PokemonListView extends StatelessWidget {
   final List<Pokemon> pokemonToShow;
-  final VoidCallback onButtonPreseed;
 
   const PokemonListView({
     super.key,
     required this.pokemonToShow,
-    required this.onButtonPreseed,
   });
 
   @override
@@ -32,10 +30,6 @@ class PokemonListView extends StatelessWidget {
               itemBuilder: (context, index) =>
                   PokemonCard(pokemon: pokemonToShow[index]),
             ),
-          ),
-          TextButton(
-            onPressed: onButtonPreseed,
-            child: const Text('Volver y generar pokemon'),
           ),
         ],
       ),
